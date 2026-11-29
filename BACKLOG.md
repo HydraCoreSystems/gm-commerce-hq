@@ -62,6 +62,39 @@ GitHub Issues are the executable work queue. This document holds ideas and work 
 - Additional sales channels.
 - Advanced forecasting and business intelligence.
 
+## Open items from 2026-11-28/29 review (not yet actionable — awaiting Phil's decision)
+
+- **Nursery terminology & grouping model.** "Propagation"/"Propagated Plant"
+  is the wrong word for what's actually recorded (a finished, potted,
+  sellable unit that may bundle several individually-rooted cuttings, not
+  a single cutting-rooting event). Decision: do a small rename + bundle-
+  count fix later, no schema/route changes; defer full three-stage
+  cutting-level tracking until Phil's physical cutting-tracking process is
+  ready. Full proposal: `gm-commerce` PR #182,
+  `docs/nursery-terminology-and-grouping-model-proposal.md`.
+- **`GM_Commerce_2.0_AI_Enhancement_Proposals.md` (`gm-commerce/docs`, dated
+  2026-08-27) has never been decided on.** Five concrete AI features
+  (vision-based specimen auto-fill, per-channel copy translation, a chat-
+  based listing editor, photo auto-matching, live market pricing) with no
+  tracked GitHub issue for any of them. Needs an explicit yes/no/prioritize
+  pass, not more drift.
+- **Embedded operational AI assistant inside Commerce Center itself**
+  (distinct from the content-generation features above) — Phil asked
+  whether a direct AI connection with a skill set for running the
+  application/business generally would be worthwhile. Not yet speced;
+  needs its own proposal before becoming actionable.
+- **`gm-commerce-owner-experience-plan.md` Phase 3** ("retire owner-facing
+  legacy terminology and remove the duplicate review experience") appears
+  still open — `/review` (the legacy editor) still exists in the codebase,
+  fail-closed by configuration since 2026-08-06 but not removed. Worth an
+  explicit decision: delete it now that it's been closed for months, or
+  leave it as a documented fallback.
+- **Product Workspace redesign stall** — tracked as `gm-commerce` issue
+  #178 (do not raw-merge `agent/round2-phase1-product-workspace`; it has
+  diverged 352 commits from `main` since 2026-08-22).
+- **`PRODUCT_RESET_2026-08-03.md` disposition** — tracked as this repo's
+  issue #33 (formally retire vs. pick surviving sections, e.g. RBAC).
+
 ## Explicitly Outside GM Commerce
 
 - HydraCore.
