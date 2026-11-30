@@ -94,6 +94,20 @@ GitHub Issues are the executable work queue. This document holds ideas and work 
   diverged 352 commits from `main` since 2026-08-22).
 - **`PRODUCT_RESET_2026-08-03.md` disposition** — tracked as this repo's
   issue #33 (formally retire vs. pick surviving sections, e.g. RBAC).
+- **`scripts/verify-catalog-source-concurrency.mjs` lets
+  `gmcom_catalog_reconcile`'s `invalid_reconciliation_request` error
+  propagate uncaught**, crashing the script's Node process with a raw
+  stack trace instead of asserting on it the way the script already
+  handles the other four expected rejections
+  (`stale_reconciliation_revision`, the `canonical_variants_weight_check`
+  violation, `idempotency_key_reused`, `invalid_source_variant_identity`).
+  Confirmed pre-existing: the `schema-from-empty` CI job fails on this
+  exact line on commits before and after the 2026-11-29 catalog repair
+  migration (`gm-commerce` commit `b6fc02d`) with an identical stack,
+  so the migration did not cause it. Small, independent fix — add the
+  missing assertion branch for `invalid_reconciliation_request`, same as
+  the other four. Not blocking anything; CI has been red on this one job
+  since before this was noticed.
 
 ## Explicitly Outside GM Commerce
 
